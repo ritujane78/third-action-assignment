@@ -4,29 +4,29 @@ jobs:
     lint:
         runs-on: ubuntu-latest
         steps:
-        - name: Get Code
-          uses: actions/checkout@v3
-        - name: Install dependencies
-          run: npm install
-        - name: Lint Project
-          run: npm run lint
+          - name: Get Code
+            uses: actions/checkout@v3
+          - name: Install dependencies
+            run: npm ci
+          - name: Lint Project
+            run: npm run lint
     test:
         runs-on: ubuntu-latest
         steps:
-        - name: Get Code
-          uses: actions/checkout@v3
-        - name: Install dependencies
-          run: npm install
-        - name: Test project
-          run: npm test
+          - name: Get Code
+            uses: actions/checkout@v3
+          - name: Install dependencies
+            run: npm install
+          - name: Test project
+            run: npm test
     deploy:
         needs: test
         runs-on: ubuntu-latest
         steps:
-        - name: Get Code
-          uses: actions/checkout@v3
-        - name: Install dependencies
-          run: npm install
-        - name: Deploy Project
-          run: echo "Deploying..."
+          - name: Get Code
+            uses: actions/checkout@v3
+          - name: Install dependencies
+            run: npm install
+          - name: Deploy Project
+            run: echo "Deploying..."
 
